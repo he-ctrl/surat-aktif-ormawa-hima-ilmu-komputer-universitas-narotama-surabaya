@@ -6,7 +6,7 @@ import { formatNomor, DEFAULT_NOMOR_FORMAT, NOMOR_PLACEHOLDERS, waktuValues } fr
 
 const BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-const PENANDATANGAN = { nama: 'Hendryk Damastra', nim: '04123008', jabatan: 'Ketua', organisasi: 'Himpunan Mahasiswa Ilmu Komputer' };
+const PENANDATANGAN = { nama: 'Nuriza Yudista Sari', nim: '04225012', jabatan: 'Ketua', organisasi: 'Himpunan Mahasiswa Ilmu Komputer' };
 
 // Halaman bisa disajikan di tiga tempat: root domain vercel.app (tanpa prefix),
 // subpath panjang di hendrykdamastra.my.id, atau alias pendek /surat di domain
@@ -282,8 +282,8 @@ export default function Page() {
   // dan template, tapi TIDAK ditampilkan di halaman — hanya di link.
   const WA_KETUA = '62881026893759';
   const waPesan = isCustom
-    ? `halo mas hendryk, saya ${namaValue.trim()} ijin minta tanda tangan ${selected?.name || 'surat'}`
-    : `halo mas hendryk, saya ${namaValue.trim()} dari prodi ${(values.prodi || '').trim()}, ijin minta tanda tangan surat aktif anggota ormawa hima ilmu komputer`;
+    ? `halo mbak Dista, saya ${namaValue.trim()} ijin minta tanda tangan ${selected?.name || 'surat'}`
+    : `halo mbak Dista, saya ${namaValue.trim()} dari prodi ${(values.prodi || '').trim()}, ijin minta tanda tangan surat aktif anggota ormawa hima ilmu komputer`;
   const waHref = `https://wa.me/${WA_KETUA}?text=${encodeURIComponent(waPesan)}`;
 
   function selectTemplate(t) {
@@ -544,8 +544,8 @@ export default function Page() {
             para(run('Dengan demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya,'), { alignment: AlignmentType.JUSTIFIED, spacing: { after: 240 } }),
             para(run('Ketua HIMA ILKOM'), { alignment: AlignmentType.RIGHT, spacing: { after: 0 } }),
             para(run('Universitas Narotama Surabaya'), { alignment: AlignmentType.RIGHT, spacing: { after: 720 } }),
-            para(run('Hendryk Damastra', { bold: true }), { alignment: AlignmentType.RIGHT, spacing: { after: 0 } }),
-            para(run('NIM : 04123008'), { alignment: AlignmentType.RIGHT, spacing: { after: 0 } }),
+            para(run('Nuriza Yudista Sari', { bold: true }), { alignment: AlignmentType.RIGHT, spacing: { after: 0 } }),
+            para(run('NIM : 04225012'), { alignment: AlignmentType.RIGHT, spacing: { after: 0 } }),
           ],
         }],
       });
@@ -1043,7 +1043,7 @@ export default function Page() {
               {!isCustom && (
                 <div className="meta">
                   <b>Penandatangan (tetap):</b><br />
-                  Hendryk Damastra — NIM 04123008<br />
+                  Nuriza Yudista Sari — NIM 04225012<br />
                   Ketua Himpunan Mahasiswa Ilmu Komputer
                 </div>
               )}
@@ -1110,7 +1110,7 @@ export default function Page() {
                     <div>Ketua HIMA ILKOM</div>
                     <div>Universitas Narotama Surabaya</div>
                     {tandaTangan === 'digital' && sigMode === 'inline' && (
-                      <img ref={sigImgRef} className={owner ? 'sign-img sign-draggable' : 'sign-img'} src={sigUrl} alt={owner ? 'Tanda tangan Hendryk Damastra — seret untuk memindahkan' : 'Tanda tangan Hendryk Damastra'} onPointerDown={owner ? startSigDrag : undefined} draggable={false} />
+                      <img ref={sigImgRef} className={owner ? 'sign-img sign-draggable' : 'sign-img'} src={sigUrl} alt={owner ? 'Tanda tangan Nuriza Yudista Sari — seret untuk memindahkan' : 'Tanda tangan Nuriza Yudista Sari'} onPointerDown={owner ? startSigDrag : undefined} draggable={false} />
                     )}
                     {tandaTangan === 'digital' && sigMode === 'overlay' && (
                       // Penahan ruang: saat tanda tangan jadi overlay (diseret),
@@ -1118,12 +1118,12 @@ export default function Page() {
                       // tetap seperti sebelum diseret.
                       <div className="sign-placeholder" aria-hidden="true" />
                     )}
-                    <div className="name">Hendryk Damastra</div>
-                    <div>NIM : 04123008</div>
+                    <div className="name">Nuriza Yudista Sari</div>
+                    <div>NIM : 04225012</div>
                   </div>
 
                   {tandaTangan === 'digital' && sigMode === 'overlay' && sigPos && (
-                    <img className={owner ? 'sign-drag sign-draggable' : 'sign-drag'} style={{ left: `${sigPos.x}%`, top: `${sigPos.y}%` }} src={sigUrl} alt={owner ? 'Tanda tangan Hendryk Damastra — seret untuk memindahkan' : 'Tanda tangan Hendryk Damastra'} onPointerDown={owner ? startSigDrag : undefined} draggable={false} />
+                    <img className={owner ? 'sign-drag sign-draggable' : 'sign-drag'} style={{ left: `${sigPos.x}%`, top: `${sigPos.y}%` }} src={sigUrl} alt={owner ? 'Tanda tangan Nuriza Yudista Sari — seret untuk memindahkan' : 'Tanda tangan Nuriza Yudista Sari'} onPointerDown={owner ? startSigDrag : undefined} draggable={false} />
                   )}
                 </div>
               ) : (
@@ -1134,7 +1134,7 @@ export default function Page() {
                     <div className="custom-doc" ref={customDocRef} />
                   )}
                   {tandaTangan === 'digital' && sigPos && !hasSigToken && (
-                    <img className={owner ? 'sign-drag sign-draggable' : 'sign-drag'} style={{ left: `${sigPos.x}%`, top: `${sigPos.y}%` }} src={sigUrl} alt={owner ? 'Tanda tangan Hendryk Damastra — seret untuk memindahkan' : 'Tanda tangan Hendryk Damastra'} onPointerDown={owner ? startSigDrag : undefined} draggable={false} />
+                    <img className={owner ? 'sign-drag sign-draggable' : 'sign-drag'} style={{ left: `${sigPos.x}%`, top: `${sigPos.y}%` }} src={sigUrl} alt={owner ? 'Tanda tangan Nuriza Yudista Sari — seret untuk memindahkan' : 'Tanda tangan Nuriza Yudista Sari'} onPointerDown={owner ? startSigDrag : undefined} draggable={false} />
                   )}
                 </div>
               )}
