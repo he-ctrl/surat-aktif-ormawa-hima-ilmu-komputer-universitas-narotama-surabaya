@@ -225,7 +225,7 @@ nav.navbar {
   padding: 8px 12px;
 }
 .nav-logo { height: 36px; width: 36px; flex: none; background: #fff; border-radius: 10px; padding: 3px; }
-.nav-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.nav-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .spacer { flex: 1; }
 .who { color: var(--label-secondary); font-size: 13px; white-space: nowrap; }
 .who b { color: var(--label); }
@@ -372,8 +372,18 @@ header.pagehead p { margin: 6px 0 0; color: var(--label-secondary); font-size: 1
   .actions { flex-direction: column; }
   .actions .btn { width: 100%; }
   .sign .name { margin-top: 48px; }
-  nav.navbar { left: 12px; right: 12px; padding: 6px 10px; gap: 8px; }
-  .nav-title { font-size: 15px; }
+  nav.navbar { left: 8px; right: 8px; top: 8px; padding: 6px 8px; gap: 6px; border-radius: 16px; }
+  .nav-logo { height: 30px; width: 30px; border-radius: 8px; }
+  .nav-title { font-size: 14px; flex: 1 1 auto; }
+  .spacer { display: none; }
+  .nav-btn { padding: 7px 10px; font-size: 12px; flex: none; }
+  /* Layar sempit: tombol navbar menyusut jadi ikon saja */
+  .nav-login, .nav-logout { font-size: 0; width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .nav-login::before { content: "👤"; font-size: 16px; line-height: 1; }
+  .nav-logout::before { content: "⏻"; font-size: 16px; line-height: 1; }
+  .theme-switch { width: 48px; height: 27px; }
+  .theme-switch .knob { width: 21px; height: 21px; font-size: 11px; }
+  .theme-switch[aria-checked="true"] .knob { transform: translateX(21px); }
   .who { display: none; }
 }
 

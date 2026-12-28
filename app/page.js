@@ -820,12 +820,12 @@ export default function Page() {
           <>
             <span className="who">Owner: <b>{owner.username}</b></span>
             <button className="theme-switch" type="button" role="switch" aria-checked={isDark} onClick={toggleTheme} aria-label="Mode gelap" title={isDark ? 'Mode terang' : 'Mode gelap'}><span className="knob">{isDark ? '🌙' : '☀️'}</span></button>
-            <button className="nav-btn" type="button" onClick={handleLogout}>Keluar</button>
+            <button className="nav-btn nav-logout" type="button" onClick={handleLogout} aria-label="Keluar" title="Keluar">Keluar</button>
           </>
         ) : (
           <>
           <button className="theme-switch" type="button" role="switch" aria-checked={isDark} onClick={toggleTheme} aria-label="Mode gelap" title={isDark ? 'Mode terang' : 'Mode gelap'}><span className="knob">{isDark ? '🌙' : '☀️'}</span></button>
-          <button className="nav-btn" type="button" onClick={() => setShowLogin((v) => !v)}>Masuk sebagai Owner</button>
+          <button className="nav-btn nav-login" type="button" onClick={() => setShowLogin((v) => !v)} aria-label="Masuk sebagai Owner" title="Masuk sebagai Owner">Masuk sebagai Owner</button>
           </>
         )}
       </nav>
