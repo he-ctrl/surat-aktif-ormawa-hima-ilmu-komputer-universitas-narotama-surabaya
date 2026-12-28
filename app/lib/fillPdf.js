@@ -120,8 +120,8 @@ export async function fillSuratPdf({ templateBytes, nama, nim, prodi, jabatan, t
       }
     } catch { /* tanpa tanda tangan bila PNG gagal dimuat */ }
   }
-  textRight('Hendryk Damastra', 540.12, 644.55 + ROW, fontBold);
-  textRight('NIM : 04123008', 540.67, 670.23 + ROW);
+  textRight('Nuriza Yudista Sari', 540.12, 644.55 + ROW, fontBold);
+  textRight('NIM : 04225012', 540.67, 670.23 + ROW);
 
   return await out.save();
 }

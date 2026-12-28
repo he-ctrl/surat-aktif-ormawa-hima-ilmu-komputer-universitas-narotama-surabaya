@@ -55,7 +55,7 @@ export async function fillSuratDocx({ templateBytes, nama, nim, prodi, jabatan, 
       // kosong di celah tanda tangan diganti gambarnya supaya tinggi surat
       // tidak bertambah (tetap 1 halaman).
       const drawing = inlineDrawingParagraph({ rid, cx, cy });
-      const nameIdx = xml.lastIndexOf('<w:t>Hendryk Damastra</w:t>');
+      const nameIdx = xml.lastIndexOf('<w:t>Nuriza Yudista Sari</w:t>');
       if (nameIdx === -1) throw new Error('paragraf tanda tangan tidak ditemukan di template');
       const pStart = xml.lastIndexOf('<w:p>', nameIdx);
       if (pStart === -1) throw new Error('paragraf tanda tangan tidak ditemukan di template');
