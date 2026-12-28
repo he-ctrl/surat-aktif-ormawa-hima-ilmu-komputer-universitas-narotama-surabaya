@@ -305,7 +305,7 @@ export default function Page() {
   // dan template, tapi TIDAK ditampilkan di halaman — hanya di link.
   const WA_KETUA = '6285942105073';
   const jam = new Date().getHours();
-  const salamWaktu = jam < 11 ? 'selamat pagi' : jam < 15 ? 'selamat siang' : jam < 19 ? 'selamat sore' : 'selamat malam';
+  const salamWaktu = jam >= 4 && jam < 11 ? 'selamat pagi' : jam >= 11 && jam < 15 ? 'selamat siang' : jam >= 15 && jam < 19 ? 'selamat sore' : 'selamat malam';
   const waPesan = isCustom
     ? `Assalamu'alaikum, ${salamWaktu} Mbak Dista. Perkenalkan, saya ${namaValue.trim()}. Mohon izin, saya ingin meminta tanda tangan Mbak untuk ${selected?.name || 'surat'}. Terima kasih banyak sebelumnya, Mbak.`
     : `Assalamu'alaikum, ${salamWaktu} Mbak Dista. Perkenalkan, saya ${namaValue.trim()} dari Program Studi ${(values.prodi || '').trim()}. Mohon izin, saya ingin meminta tanda tangan Mbak untuk Surat Keterangan Aktif Organisasi HIMA Ilmu Komputer. Terima kasih banyak sebelumnya, Mbak.`;
