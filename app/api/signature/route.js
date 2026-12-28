@@ -1,6 +1,6 @@
 // Gambar tanda tangan (PNG) yang dipakai di pratinjau, PDF, dan DOCX.
 // GET: kembalikan PNG efektif — yang diunggah owner (KV surat-aktif:signature,
-// base64) bila ada, kalau tidak ada pakai file bawaan public/tanda-tangan-hendryk.png.
+// base64) bila ada, kalau tidak ada pakai file bawaan public/tanda-tangan-nuriza.png.
 // POST (owner saja): unggah PNG baru (maks. 500 KB, dicek magic bytes PNG).
 // DELETE (owner saja): kembali ke tanda tangan bawaan.
 
@@ -30,7 +30,7 @@ export async function GET() {
     }
   } catch { /* jatuh ke file bawaan bila KV gagal */ }
   try {
-    const file = await readFile(path.join(process.cwd(), 'public', 'tanda-tangan-hendryk.png'));
+    const file = await readFile(path.join(process.cwd(), 'public', 'tanda-tangan-nuriza.png'));
     return new Response(file, {
       headers: { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' },
     });
