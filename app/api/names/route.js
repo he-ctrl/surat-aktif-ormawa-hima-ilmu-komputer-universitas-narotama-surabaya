@@ -74,11 +74,13 @@ export async function POST(request) {
   }
   try {
     const records = await kvGet();
-    const idx = records.findIndex(
-      (r) => String(r.nama).trim().toLowerCase() === record.nama.toLowerCase()
+    // Sudah pernah mengisi (nama sama, atau NIM sama) -> jangan masukkan lagi.
+    const exists = records.some((r) =>
+      String(r.nama).trim().toLowerCase() === record.nama.toLowerCase()
+      || (record.nim && String(r.nim || '').trim() === record.nim)
     );
-    if (idx >= 0) records[idx] = record;
-    else records.unshift(record);
+    if (exists) return Response.json({ ok: true, exists: true, records });
+    records.unshift(record);
     const trimmed = records.slice(0, MAX_RECORDS);
     const saved = await kvSet(trimmed);
     if (!saved) return Response.json({ ok: false, error: 'gagal menyimpan' }, { status: 500 });
