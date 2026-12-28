@@ -303,10 +303,12 @@ export default function Page() {
 
   // WhatsApp Ketua (untuk minta tanda tangan basah). Pesan dibuat dari nama
   // dan template, tapi TIDAK ditampilkan di halaman — hanya di link.
-  const WA_KETUA = '62881026893759';
+  const WA_KETUA = '6285942105073';
+  const jam = new Date().getHours();
+  const salamWaktu = jam < 11 ? 'selamat pagi' : jam < 15 ? 'selamat siang' : jam < 19 ? 'selamat sore' : 'selamat malam';
   const waPesan = isCustom
-    ? `halo mbak Dista, saya ${namaValue.trim()} ijin minta tanda tangan ${selected?.name || 'surat'}`
-    : `halo mbak Dista, saya ${namaValue.trim()} dari prodi ${(values.prodi || '').trim()}, ijin minta tanda tangan surat aktif anggota ormawa hima ilmu komputer`;
+    ? `Assalamu'alaikum, ${salamWaktu} Mbak Dista. Perkenalkan, saya ${namaValue.trim()}. Mohon izin, saya ingin meminta tanda tangan Mbak untuk ${selected?.name || 'surat'}. Terima kasih banyak sebelumnya, Mbak.`
+    : `Assalamu'alaikum, ${salamWaktu} Mbak Dista. Perkenalkan, saya ${namaValue.trim()} dari Program Studi ${(values.prodi || '').trim()}. Mohon izin, saya ingin meminta tanda tangan Mbak untuk Surat Keterangan Aktif Organisasi HIMA Ilmu Komputer. Terima kasih banyak sebelumnya, Mbak.`;
   const waHref = `https://wa.me/${WA_KETUA}?text=${encodeURIComponent(waPesan)}`;
 
   function selectTemplate(t) {
