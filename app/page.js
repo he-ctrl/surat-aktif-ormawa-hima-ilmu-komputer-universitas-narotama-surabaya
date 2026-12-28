@@ -68,7 +68,7 @@ export default function Page() {
   const [submitted, setSubmitted] = useState(null); // { tanggal: string, nomor: string }
   const [busy, setBusy] = useState('');
   const [records, setRecords] = useState([]); // nama yang pernah dibuat (dari database)
-  const [showSaran, setShowSaran] = useState(false);
+  const [saranField, setSaranField] = useState(null); // 'nama' | 'nim' | null
   const [tandaTangan, setTandaTangan] = useState('digital'); // 'digital' | 'basah'
   const [sigMode, setSigMode] = useState('inline'); // 'inline' | 'overlay' (bawaan)
   const [sigPos, setSigPos] = useState(null); // { x, y } persen — posisi tanda tangan hasil drag
@@ -255,13 +255,16 @@ export default function Page() {
     return () => { cancelled = true; clearTimeout(t); window.removeEventListener('resize', onResize); };
   }, [customBytes, values, tanggalTampil, nomorTampil, selected?.id, tandaTangan, hasSigToken]);
 
-  // Saran nama yang cocok dengan ketikan (maks. 6).
+  // Saran dari database yang cocok dengan ketikan nama atau NIM (maks. 6).
   const namaValue = values.nama || '';
-  const saran = records.filter((r) => {
-    const q = namaValue.trim().toLowerCase();
-    if (!q) return false;
-    return r.nama.toLowerCase().includes(q) && r.nama.toLowerCase() !== q;
-  }).slice(0, 6);
+  function saranUntuk(field) {
+    const q = String(values[field] || '').trim().toLowerCase();
+    if (!q) return [];
+    return records.filter((r) => {
+      if (field === 'nim') return String(r.nim || '').toLowerCase().includes(q) && String(r.nim || '').toLowerCase() !== q;
+      return r.nama.toLowerCase().includes(q) && r.nama.toLowerCase() !== q;
+    }).slice(0, 6);
+  }
 
   // Pilih saran: isi otomatis parameter yang namanya cocok (nim/prodi/jabatan).
   function pilihSaran(r) {
@@ -272,7 +275,7 @@ export default function Page() {
       if (r.jabatan !== undefined && 'jabatan' in next && JABATAN_OPTIONS.includes(r.jabatan)) next.jabatan = r.jabatan;
       return next;
     });
-    setShowSaran(false);
+    setSaranField(null);
   }
 
   const bisaSubmit = selected
@@ -968,20 +971,20 @@ export default function Page() {
                 {(selected.params || []).map((p) => (
                   <div className="field" key={p.name}>
                     <label htmlFor={`f-${p.name}`}>{p.label} {p.type === 'string' && <span>*</span>}</label>
-                    {p.type === 'string' && p.name.toLowerCase() === 'nama' ? (
+                    {p.type === 'string' && ['nama', 'nim'].includes(p.name.toLowerCase()) ? (
                       <div className="saran-wrap">
                         <input id={`f-${p.name}`} type="text" value={values[p.name] || ''} autoComplete="off"
-                          onChange={(e) => { setValues((prev) => ({ ...prev, [p.name]: e.target.value })); setShowSaran(true); }}
-                          onFocus={() => setShowSaran(true)}
-                          onBlur={() => setTimeout(() => setShowSaran(false), 150)}
-                          placeholder="Nama lengkap" required />
-                        {showSaran && saran.length > 0 && (
+                          onChange={(e) => { setValues((prev) => ({ ...prev, [p.name]: e.target.value })); setSaranField(p.name.toLowerCase()); }}
+                          onFocus={() => setSaranField(p.name.toLowerCase())}
+                          onBlur={() => setTimeout(() => setSaranField(null), 150)}
+                          placeholder={p.name.toLowerCase() === 'nim' ? 'NIM' : 'Nama lengkap'} required />
+                        {saranField === p.name.toLowerCase() && saranUntuk(p.name.toLowerCase()).length > 0 && (
                           <ul className="saran-list">
-                            {saran.map((r) => (
+                            {saranUntuk(p.name.toLowerCase()).map((r) => (
                               <li key={r.nama}>
                                 <button type="button" onMouseDown={(ev) => { ev.preventDefault(); pilihSaran(r); }}>
                                   <b>{r.nama}</b>
-                                  <span>{[r.nim, r.jabatan].filter(Boolean).join(' • ')}</span>
+                                  <span>{[r.nim, r.prodi, r.jabatan].filter(Boolean).join(' • ')}</span>
                                 </button>
                               </li>
                             ))}
