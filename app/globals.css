@@ -53,7 +53,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #000000;
     --card: #1c1c1e;
     --card-soft: #2c2c2e;
@@ -84,6 +84,87 @@
   }
 }
 
+
+/* Toggle manual dark/light (data-theme di <html>); tanpa pilihan, ikut sistem. */
+:root[data-theme="dark"] { color-scheme: dark;
+    --bg: #000000;
+    --card: #1c1c1e;
+    --card-soft: #2c2c2e;
+    --label: #ffffff;
+    --label-secondary: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+    --separator-strong: rgba(84, 84, 88, 0.85);
+    --fill: rgba(120, 120, 128, 0.32);
+    --fill-strong: rgba(120, 120, 128, 0.42);
+    --accent: #4d8dff;
+    --accent-text: #7db4ff;
+    --accent-pressed: #3b7bff;
+    --accent-fill: rgba(77, 141, 255, 0.18);
+    --accent-fill-border: rgba(77, 141, 255, 0.4);
+    --focus-ring: rgba(77, 141, 255, 0.4);
+    --green-text: #30d158;
+    --green-fill: rgba(48, 209, 88, 0.16);
+    --red-text: #ff6961;
+    --red-fill: rgba(255, 69, 58, 0.16);
+    --orange-text: #ff9f0a;
+    --orange-fill: rgba(255, 159, 10, 0.16);
+    --nav-glass: rgba(28, 28, 30, 0.6);
+    --nav-border: rgba(255, 255, 255, 0.14);
+    --nav-highlight: rgba(255, 255, 255, 0.14);
+    --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="light"] { color-scheme: light;
+  color-scheme: light dark;
+
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --card-soft: #f5f5f7;
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.75);
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-strong: rgba(60, 60, 67, 0.29);
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-strong: rgba(120, 120, 128, 0.2);
+
+  --accent: #1d5bfb;              /* HIMA ILKOM blue — brand accent */
+  --accent-text: #1748c8;         /* darker blue for small text on light bg */
+  --accent-pressed: #1748c8;
+  --accent-fill: rgba(29, 91, 251, 0.1);
+  --accent-fill-border: rgba(29, 91, 251, 0.25);
+  --focus-ring: rgba(29, 91, 251, 0.3);
+
+  --green: #34c759;
+  --green-text: #1f7a33;
+  --green-fill: rgba(52, 199, 89, 0.14);
+  --red: #ff3b30;
+  --red-text: #d70015;
+  --red-fill: rgba(255, 59, 48, 0.1);
+  --orange: #ff9500;
+  --orange-text: #b25e00;
+  --orange-fill: rgba(255, 149, 0, 0.14);
+
+  --nav-glass: rgba(255, 255, 255, 0.65);
+  --nav-border: rgba(255, 255, 255, 0.55);
+  --nav-highlight: rgba(255, 255, 255, 0.55);
+  --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-card: 20px;
+  --radius-control: 10px;
+}
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1100px 480px at 85% -10%, rgba(77, 141, 255, 0.16), transparent 60%),
+    radial-gradient(900px 420px at 8% 0%, rgba(175, 82, 222, 0.12), transparent 60%),
+    radial-gradient(1000px 600px at 50% 110%, rgba(48, 209, 88, 0.08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.theme-toggle { font-size: 15px; line-height: 1; padding: 6px 10px; }
+
 * { box-sizing: border-box; }
 
 body {
@@ -103,7 +184,7 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  body {
+  :root:not([data-theme]) body {
     background:
       radial-gradient(1100px 480px at 85% -10%, rgba(77, 141, 255, 0.16), transparent 60%),
       radial-gradient(900px 420px at 8% 0%, rgba(175, 82, 222, 0.12), transparent 60%),

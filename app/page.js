@@ -69,6 +69,26 @@ export default function Page() {
   const [busy, setBusy] = useState('');
   const [records, setRecords] = useState([]); // nama yang pernah dibuat (dari database)
   const [saranField, setSaranField] = useState(null); // 'nama' | 'nim' | null
+  const [theme, setTheme] = useState(null); // 'dark' | 'light' | null (ikut sistem)
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('surat-theme');
+      if (saved === 'dark' || saved === 'light') {
+        setTheme(saved);
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {}
+  }, []);
+
+  function toggleTheme() {
+    const current = theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('surat-theme', next); } catch {}
+  }
+  const isDark = theme === 'dark';
   const [tandaTangan, setTandaTangan] = useState('digital'); // 'digital' | 'basah'
   const [sigMode, setSigMode] = useState('inline'); // 'inline' | 'overlay' (bawaan)
   const [sigPos, setSigPos] = useState(null); // { x, y } persen — posisi tanda tangan hasil drag
@@ -797,10 +817,14 @@ export default function Page() {
         {owner ? (
           <>
             <span className="who">Owner: <b>{owner.username}</b></span>
+            <button className="nav-btn theme-toggle" type="button" onClick={toggleTheme} aria-label="Ganti mode gelap/terang" title={isDark ? 'Mode terang' : 'Mode gelap'}>{isDark ? '☀️' : '🌙'}</button>
             <button className="nav-btn" type="button" onClick={handleLogout}>Keluar</button>
           </>
         ) : (
+          <>
+          <button className="nav-btn theme-toggle" type="button" onClick={toggleTheme} aria-label="Ganti mode gelap/terang" title={isDark ? 'Mode terang' : 'Mode gelap'}>{isDark ? '☀️' : '🌙'}</button>
           <button className="nav-btn" type="button" onClick={() => setShowLogin((v) => !v)}>Masuk sebagai Owner</button>
+          </>
         )}
       </nav>
 
