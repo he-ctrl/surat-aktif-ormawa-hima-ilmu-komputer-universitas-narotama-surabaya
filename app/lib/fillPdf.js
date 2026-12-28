@@ -63,6 +63,14 @@ export async function fillSuratPdf({ templateBytes, nama, nim, prodi, jabatan, t
   rect(148.5, 167, 295, 184);
   text(nomorTampil, 150.53, 170.41);
 
+  // 1b. Blok penandatangan di atas: template lama masih Hendryk Damastra,
+  // tutup nilainya dan tulis Ketua baru Nuriza Yudista Sari.
+  rect(168, 312, 420, 370);
+  text('Nuriza Yudista Sari', 171.19, 315.42);
+  text('04225012', 171.19, 329.10);
+  text('Ketua', 171.19, 342.78);
+  text('Himpunan Mahasiswa Ilmu Komputer', 171.19, 356.46);
+
   // 2. Tabel penerima: Nama & NIM (baris sudah ada di template)
   text(nama, 171.19, 412.16);
   text(nim, 171.19, 426.08);
